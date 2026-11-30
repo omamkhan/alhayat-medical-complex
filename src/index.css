@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Fonts matching the Alhayat Medical Complex board */
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-serif-brand: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-rtl: "Noto Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* Exact Brand Navy (from board & letterhead) */
+  --color-navy-950: #011433;
+  --color-navy-900: #00204e;
+  --color-navy-800: #06316d;
+  --color-navy-700: #0d448e;
+  --color-navy-600: #1b59ab;
+  --color-navy-100: #e6edf6;
+  --color-navy-50: #f2f5fa;
+
+  /* Exact Brand Medical Green (from board & letterhead) */
+  --color-brand-green-800: #0a460d;
+  --color-brand-green-700: #0d5911;
+  --color-brand-green-600: #157a19;
+  --color-brand-green-500: #2e8326;
+  --color-brand-green-400: #3fa337;
+  --color-brand-green-100: #e6f4e7;
+  --color-brand-green-50: #f2f9f3;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  [dir="rtl"] {
+    font-family: var(--font-rtl);
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #040d1d;
+    color: #f1f5f9;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #2e8326;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle architectural navy backdrop (clean, no grid lines) */
+.bg-medical-pattern {
+  background: linear-gradient(135deg, #00204e 0%, #01193d 55%, #011433 100%);
+}
+
+.font-brand {
+  font-family: var(--font-serif-brand);
+  letter-spacing: 0.06em;
+}
+
+/* ECG Pulse Draw Animation */
+@keyframes ecgDraw {
+  0% {
+    stroke-dashoffset: 600;
+    opacity: 0.5;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -600;
+    opacity: 0.5;
+  }
+}
+
+.animate-ecg {
+  stroke-dasharray: 600;
+  animation: ecgDraw 5s linear infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-float-gentle {
+  animation: gentleFloat 4s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ecg,
+  .animate-float-gentle,
+  .animate-fade-in-up,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
