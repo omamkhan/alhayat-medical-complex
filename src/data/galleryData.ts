@@ -13,12 +13,23 @@ export const galleryData: GalleryItem[] = [
     categoryKey: 'infra',
     category: { en: 'Hospital & Signboard', ps: 'روغتون او لوحه', dr: 'شفاخانه و تابلو' },
     title: {
+      en: 'Alhayat Medical Complex Entrance — Khost',
+      ps: 'د الحیات طبي مجتمع دروازه او لوحه — خوست',
+      dr: 'ورودی و تابلوی مجتمع طبی الحیات — خوست',
+    },
+    image: '/images/alhayat-hero-board.jpg',
+    featured: true,
+  },
+  {
+    id: 9,
+    categoryKey: 'infra',
+    category: { en: 'Hospital & Signboard', ps: 'روغتون او لوحه', dr: 'شفاخانه و تابلو' },
+    title: {
       en: 'Official Alhayat Medical Complex Board — Khost',
       ps: 'د الحیات طبي مجتمع رسمي لوحه — خوست',
       dr: 'تابلوی رسمی مجتمع طبی الحیات — خوست',
     },
     image: '/images/alhayat-board.jpg',
-    featured: true,
   },
   {
     id: 2,

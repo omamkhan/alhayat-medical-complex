@@ -182,18 +182,18 @@ export default function HomePage({
                 type="button"
                 onClick={() =>
                   onOpenLightbox(
-                    '/images/alhayat-board.jpg',
+                    '/images/alhayat-hero-board.jpg',
                     'Alhayat Medical Complex — Khost',
-                    'Official Hospital Entrance Board'
+                    'Official Hospital Entrance & Signboard'
                   )
                 }
                 className="group relative block w-full rounded-xl overflow-hidden bg-white p-1.5 shadow-[0_28px_60px_-18px_rgba(0,0,0,0.65)] ring-1 ring-white/25 cursor-zoom-in"
-                aria-label="View official hospital signboard full screen"
+                aria-label="View official hospital entrance and signboard full screen"
               >
                 <div className="relative overflow-hidden rounded-lg">
                   <img
-                    src="/images/alhayat-board.jpg"
-                    alt="Alhayat Medical Complex Khost official signboard"
+                    src="/images/alhayat-hero-board.jpg"
+                    alt="Alhayat Medical Complex Khost entrance building and signboard"
                     className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                   <span className="absolute bottom-3 end-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-navy-900/85 text-white text-xs font-semibold opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity">
