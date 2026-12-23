@@ -19,6 +19,8 @@ import { translations } from '../../translations';
 import IconHelper from '../IconHelper';
 import EcgDivider from '../EcgDivider';
 
+const heroImageUrl = '/images/alhayat-entrance-signboard.jpg';
+
 interface HomePageProps {
   currentLang: Language;
   departments: Department[];
@@ -182,7 +184,7 @@ export default function HomePage({
                 type="button"
                 onClick={() =>
                   onOpenLightbox(
-                    '/images/alhayat-hero-board.jpg',
+                    heroImageUrl,
                     'Alhayat Medical Complex — Khost',
                     'Official Hospital Entrance & Signboard'
                   )
@@ -192,7 +194,9 @@ export default function HomePage({
               >
                 <div className="relative overflow-hidden rounded-lg">
                   <img
-                    src="/images/alhayat-hero-board.jpg"
+                    src={heroImageUrl}
+                    width={1280}
+                    height={960}
                     alt="Alhayat Medical Complex Khost entrance building and signboard"
                     className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
